@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTS - Adi Dwi Kurniawan (2403135717)</title>
+  <!-- Font Awesome untuk ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f6f4ed;
+      color: #2d2e5a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    header.adi-header {
+      background: #2d2e5a;
+      color: #f6f4ed;
+      padding: 32px 0 18px;
+      text-align: center;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 8px #2d2e5a88;
+    }
+
+    nav.adi-nav {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      background: #2d2e5a;
+      box-shadow: 0 2px 8px #2d2e5a33;
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav.adi-nav a {
+      color: #f6f4ed;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      padding: 6px 18px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    nav.adi-nav a:hover {
+      background: #f6f4ed;
+      color: #2d2e5a;
+    }
+
+    .adi-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      max-width: 1100px;
+      margin: 36px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 32px #90caf933;
+      padding: 32px 24px;
+      scroll-margin-top: 80px;
+    }
+    .adi-kiri, .adi-kanan {
+      flex: 1 1 340px;
+      min-width: 280px;
+    }
+
+    .adi-home {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .adi-home-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 8px #90caf933;
+      margin-bottom: 12px;
+    }
+
+    /* Ikon sosmed */
+    .adi-icons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .adi-icons a {
+      color: #2d2e5a;
+      font-size: 22px;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+    .adi-icons a:hover {
+      color: #00bfff;
+      transform: scale(1.2);
+    }
+
+    .adi-home-title {
+      margin-top: 8px;
+    }
+    .adi-home-desc {
+      max-width: 400px;
+      text-align: center;
+    }
+    .adi-home-btn {
+      display: block;
+      width: 180px;
+      text-align: center;
+      margin-top: 24px;
+      background: #2d2e5a;
+      color: #f6f4ed;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 12px 0;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #2d2e5a33;
+      transition: background 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .adi-home-btn:hover {
+      background: #23245a;
+      box-shadow: 0 4px 16px #2d2e5a44;
+    }
+
+    .adi-profil-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      max-width: 1100px;
+      margin: 36px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 32px #2d2e5a22;
+      padding: 32px 24px;
+      scroll-margin-top: 80px; 
+    }
+    .adi-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px #90caf933;
+      margin-bottom: 18px;
+    }
+
+    .adi-tabel {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 18px 0;
+    }
+    .adi-tabel th, .adi-tabel td {
+      border: 1px solid #90caf9;
+      padding: 8px 12px;
+      text-align: center;
+    }
+    .adi-tabel th {
+      background: #2d2e5a;
+      color: #f6f4ed;
+    }
+
+    .adi-form {
+      background: linear-gradient(135deg, #f6f4ed 80%, #e3e6f8 100%);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px #2d2e5a22;
+      border: 1.5px solid #2d2e5a33;
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 480px;
+    }
+    .adi-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .adi-form input[type="text"],
+    .adi-form select,
+    .adi-form textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      border: 2px solid #2d2e5a;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #f6f4ed;
+      color: #2d2e5a;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .adi-form textarea {
+      height: 80px;
+      resize: none;
+    }
+    .adi-form input:focus,
+    .adi-form select:focus,
+    .adi-form textarea:focus {
+      background-color: #e3e6f8;
+      border-color: #23245a;
+      box-shadow: 0 2px 8px #2d2e5a44;
+      outline: none;
+    }
+    .adi-form .form-check {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+    }
+    .adi-form input[type="radio"],
+    .adi-form input[type="checkbox"] {
+      accent-color: #2d2e5a;
+      margin-right: 8px;
+    }
+    .adi-form .btn-submit {
+      background: #2d2e5a;
+      color: #f6f4ed;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 12px 0;
+      width: 100%;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #2d2e5a33;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .adi-form .btn-submit:hover {
+      background: #23245a;
+      box-shadow: 0 4px 16px #2d2e5a44;
+    }
+
+    footer.adi-footer {
+      background: #2d2e5a;
+      color: #f6f4ed;
+      text-align: center;
+      padding: 18px 0 12px;
+      margin-top: 48px;
+    }
+
+    /* Responsif Tablet */
+    @media (max-width: 900px) {
+      .adi-container {
+        flex-direction: column;
+        padding: 18px 6vw;
+      }
+    }
+
+    /* Responsif HP kecil */
+    @media (max-width: 600px) {
+      header.adi-header {
+        font-size: 1.6rem;
+        padding: 24px 0 14px;
+      }
+
+      nav.adi-nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 10px 0;
+      }
+      nav.adi-nav a {
+        font-size: 1rem;
+        padding: 8px 12px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .adi-container,
+      .adi-profil-container {
+        padding: 18px 14px;
+        margin: 18px auto;
+      }
+
+      .adi-home-img {
+        width: 120px;
+        height: 120px;
+      }
+
+      .adi-home-title {
+        font-size: 1.2rem;
+        text-align: center;
+      }
+      .adi-home-desc {
+        font-size: 0.95rem;
+        padding: 0 6px;
+      }
+      .adi-home-btn {
+        width: 100%;
+        font-size: 1rem;
+        padding: 10px 0;
+      }
+
+      .adi-tabel {
+        display: block;
+        overflow-x: auto;
+        font-size: 0.9rem;
+      }
+
+      .adi-form {
+        padding: 24px 18px;
+      }
+      .adi-form .btn-submit {
+        font-size: 1rem;
+        padding: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="adi-header">MY PORTOFOLIO</header>
+  <nav class="adi-nav">
+    <a href="#home">Home</a>
+    <a href="#profil">Profil</a>
+  </nav>
+
+  <main>
+    <!-- Halaman Home -->
+    <div class="adi-container" id="home">
+      <section class="adi-kiri adi-home">
+        <img src="ak.jpg" alt="Foto Profil" class="adi-home-img">
+
+        <!-- Ikon Sosmed -->
+        <div class="adi-icons">
+          <a href="https://www.instagram.com/adikurniawann___/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://github.com/AdiDwiww" target="_blank"><i class="fa-brands fa-github"></i></a>
+        </div>
+
+        <h2 class="adi-home-title">Selamat Datang di My Portofolio</h2>
+        <p class="adi-home-desc">Website ini berisi profil, pendapat, minat, dan portofolio saya sebagai mahasiswa. Silakan klik tombol di bawah untuk lanjut ke halaman profil.</p>
+        <a href="#profil" class="adi-home-btn">Lanjut</a>
+      </section>
+    </div>
+
+    <!-- Halaman Profil -->
+    <div class="adi-profil-container" id="profil">
+      <section class="adi-kiri">
+        <img src="ak.jpg" alt="Foto Profil" class="adi-img">
+        <h3>Profil Saya</h3>
+        <p>Halo, saya Adi Dwi Kurniawan (2403135717). Saya adalah mahasiswa Jurusan Ilmu Komputer, Fakultas Matematika dan Ilmu Pengetahuan Alam, Universitas Riau yang sedang belajar pengembangan web dan pemrograman. Saya suka mencoba hal baru dan berkreasi dengan teknologi.</p>
+        <h4>Pendapat tentang matakuliah ini/ibu:</h4>
+        <p>Matakuliah PAPSI sangat membantu saya memahami dasar-dasar web. Ibu mengajar dengan sabar dan jelas, sehingga saya lebih semangat belajar.</p>
+        <h4>Tabel Peminatan</h4>
+        <table class="adi-tabel">
+          <tr>
+            <th rowspan="2">Minat</th>
+            <th colspan="2">Skill</th>
+          </tr>
+          <tr>
+            <td>Dasar</td>
+            <td>Lanjutan</td>
+          </tr>
+          <tr>
+            <td>Web</td>
+            <td>HTML, CSS</td>
+            <td>Js, Python</td>
+          </tr>
+          <tr>
+            <td>Desain</td>
+            <td>Canva, Pixellab</td>
+            <td>Photoshop</td>
+          </tr>
+        </table>
+        <h4>Rumus Kehidupan</h4>
+        <p>Matematika: <span>a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></span></p>
+        <p>Kimia: <span>2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O</span></p>
+      </section>
+
+      <aside class="adi-kanan">
+        <form class="adi-form">
+          <div class="form-group">
+            <label for="adi-nama">Nama</label>
+            <input type="text" id="adi-nama" name="adi-nama" placeholder="Nama Anda">
+          </div>
+          <div class="form-group">
+            <label for="adi-alamat">Alamat</label>
+            <input type="text" id="adi-alamat" name="adi-alamat" placeholder="Alamat Anda">
+          </div>
+          <div class="form-group">
+            <label for="adi-jurusan">Jurusan</label>
+            <select id="adi-jurusan" name="adi-jurusan">
+              <option value="">Pilih Prodi</option>
+              <option value="SI">Sistem Informasi</option>
+              <option value="MI">Manajemen Informatika</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jenis Kelamin</label>
+            <div class="form-check">
+              <input type="radio" id="adi-laki" name="adi-gender" value="Laki-laki">
+              <label for="adi-laki">Laki-laki</label>
+            </div>
+            <div class="form-check">
+              <input type="radio" id="adi-perempuan" name="adi-gender" value="Perempuan">
+              <label for="adi-perempuan">Perempuan</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Minat</label>
+            <div class="form-check">
+              <input type="checkbox" id="adi-web" name="adi-minat" value="Web">
+              <label for="adi-web">Web</label>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="adi-desain" name="adi-minat" value="Desain">
+              <label for="adi-desain">Desain</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adi-kesan">Kesan Pesan</label>
+            <textarea id="adi-kesan" name="adi-kesan" rows="3" placeholder="Kesan dan pesan Anda"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Kirim</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="adi-footer">&copy; 2025 Adi Dwi Kurniawan (2403135717).</footer>
+</body>
+</html>
